@@ -1,14 +1,9 @@
-// Grader entry point: `node /bot/main.ts`.
-// The protocol shim lives in vendor/makefun-bot.ts (vendored unchanged from the
-// kit's sdk/ts); the trading logic is strategy.ts, written for this entry.
+// make.fun pump.fun paper-sprint entry (protocol agent-fun/replay/v2).
+// Node 22 runs this file directly: no build step, no dependencies to install.
+// Tuning lives in strategy.ts; the protocol shim sits unchanged in vendor/makefun-bot.ts.
 
-import { runBot } from './vendor/makefun-bot.ts';
-import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
+import { runBot as serve } from './vendor/makefun-bot.ts';
+import { buildBot, KNOBS } from './strategy.ts';
 
-const bot = createStrategy(DEFAULT_PARAMS);
-
-await runBot({
-  onBatch(state, batch) {
-    return bot.onBatch(state, batch);
-  },
-});
+const entryBot = buildBot(KNOBS);
+await serve(entryBot);
