@@ -68,7 +68,7 @@ export const KNOBS: Knobs = {
   slippageBps: 800,
   sellSlippageBps: 4000,
   minSpendSol: 0.02,
-  retryGap: 10,
+  retryGap: 6,
   stallSlots: 40,
 };
 
